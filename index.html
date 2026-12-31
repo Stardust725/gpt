@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0,
+maximum-scale=1.0, user-scalable=no">
+  <title>本地化卡牌对战 · 原型</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/battlefield.css">
+  <link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+  <div id="game-container">
+    <header id="top-hud">
+       <div class="hud-side hud-ai"><span class="tower-count">AI</span></div>
+       <div id="timer" class="timer">3:00</div>
+       <div class="hud-side hud-player"><span
+class="tower-count">YOU</span></div>
+    </header>
+    <main id="battlefield-wrap">
+       <canvas id="game-canvas"></canvas>
+    </main>
+    <footer id="bottom-hud">
+       <div id="elixir-bar-wrap">
+         <div id="elixir-fill" class="elixir-fill"></div>
+         <span id="elixir-value" class="elixir-value">5</span>
+       </div>
+      <div id="hand" class="hand"><!-- 卡牌栏由 CardUI 填充 --></div>
+    </footer>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

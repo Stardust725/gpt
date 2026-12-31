@@ -1,0 +1,25 @@
+:root {
+  --bg: #0e1621;
+  --panel: #1c2733;
+  --border: #2b3a4a;
+  --text: #e8f0f8;
+  --muted: #8fa3b8;
+  --elixir: #b06ad9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-user-select: none; user-select: none;
+
+
+
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+#game-container {
+  display: flex; flex-direction: column;
+  height: 100vh; max-width: 520px; margin: 0 auto;
+  border-left: 1px solid var(--border); border-right: 1px solid var(--border); }

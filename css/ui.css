@@ -1,0 +1,55 @@
+#top-hud, #bottom-hud { flex: 0 0 auto; background: var(--panel); }
+#top-hud {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px; border-bottom: 1px solid var(--border);
+}
+.timer { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; } .tower-count { font-size: 13px; color: var(--muted); } #bottom-hud { border-top: 1px solid var(--border); padding: 10px 12px; } #elixir-bar-wrap {
+  position: relative; height: 14px; background: #2a2030; border-radius: 7px;
+  overflow: hidden; margin-bottom: 8px;
+}
+.elixir-fill {
+  height: 100%; width: 50%;
+  background: linear-gradient(90deg, #7a3f9e, var(--elixir));
+  border-radius: 7px; transition: width 0.15s linear;
+}
+.elixir-value { position: absolute; right: 8px; top: -3px; font-size: 11px; color: #fff; } .hand { display: flex; gap: 8px; min-height: 72px; }
+
+.card {
+  position: relative; flex: 1 1 0; max-width: 72px; height: 72px;
+  border-radius: 8px; border: 2px solid var(--border);
+  cursor: pointer; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; color: #fff;
+  transition: transform 0.06s ease, border-color 0.06s ease;
+}
+.card.selected {
+  border-color: #fff; transform: translateY(-4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.card-name { font-size: 10px; margin-bottom: 2px; }
+.card-cost {
+  position: absolute; top: -6px; left: -6px; min-width: 18px; height: 18px;
+  line-height: 18px; text-align: center; border-radius: 9px;
+  background: var(--elixir); font-size: 11px; font-weight: 700;
+}
+
+.result-overlay {
+  position: fixed; inset: 0;
+  background: rgba(8, 12, 18, 0.72);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+
+
+
+    transition: opacity 0.2s ease;
+    z-index: 100;
+}
+.result-overlay.visible { opacity: 1; visibility: visible; }
+.result-panel {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 12px; padding: 28px 36px; text-align: center; min-width:
+240px;
+}
+.result-title { font-size: 26px; margin-bottom: 8px; }
+.result-reason { font-size: 13px; color: var(--muted); margin-bottom: 18px; } .result-restart {
+  background: var(--elixir); color: #fff; border: 0;
+  border-radius: 8px; padding: 10px 22px; font-size: 15px; cursor: pointer; } .result-restart:hover { filter: brightness(1.1); }
