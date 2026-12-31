@@ -13,33 +13,30 @@ export class GameLoop {
     this._tick = this._tick.bind(this);
   }
 
-    start() {
-      if (this.running) return;
-      this.running = true;
-      this.lastTime = performance.now();
-      this._rafId = requestAnimationFrame(this._tick);
+  start() {
+    if (this.running) return;            // 防止重复启动
+    this.running = true;
+    this.lastTime = performance.now();
+    this._rafId = requestAnimationFrame(this._tick);
+  }
+
+  stop() {
+    this.running = false;
+    if (this._rafId != null) cancelAnimationFrame(this._rafId);
+    this._rafId = null;
+  }
+
+  _tick(now) {
+    if (!this.running) return;
+    let delta = (now - this.lastTime) / 1000;
+    this.lastTime = now;
+    if (delta > this.maxDelta) delta = this.maxDelta; // 防切后台跳帧
+    this.accumulator += delta;
+    while (this.accumulator >= this.fixedTimestep) {
+      this.update(this.fixedTimestep);
+      this.accumulator -= this.fixedTimestep;
     }
-
-    stop() {
-      this.running = false;
-      if (this._rafId != null) cancelAnimationFrame(this._rafId);
-      this._rafId = null;
-    }
-
-    _tick(now) {
-      if (!this.running) return;
-      let delta = (now - this.lastTime) / 1000;
-      this.lastTime = now;
-
-
-
-        if (delta > this.maxDelta) delta = this.maxDelta;
-        this.accumulator += delta;
-        while (this.accumulator >= this.fixedTimestep) {
-          this.update(this.fixedTimestep);
-          this.accumulator -= this.fixedTimestep;
-        }
-        this.render();
-        this._rafId = requestAnimationFrame(this._tick);
-    }
+    this.render();
+    this._rafId = requestAnimationFrame(this._tick);
+  }
 }

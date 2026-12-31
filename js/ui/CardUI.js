@@ -19,6 +19,7 @@ export class CardUI {
     const player = this.state.getPlayer(0);
     const hand = player.hand;
 
+    // 选中卡已被打出则清除选中
     if (!hand.some((c) => c.instanceId === this.selectedInstanceId)) {
       this.selectedInstanceId = null;
     }
@@ -28,8 +29,7 @@ export class CardUI {
       const sprite = AssetManifest.sprites[card.def.art.sprite];
       const el = document.createElement('div');
       el.className = 'card';
-      if (this.selectedInstanceId === card.instanceId)
-el.classList.add('selected');
+      if (this.selectedInstanceId === card.instanceId) el.classList.add('selected');
       el.style.background = sprite ? sprite.fallbackColor : '#666';
       el.dataset.instanceId = card.instanceId;
       el.innerHTML =

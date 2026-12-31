@@ -1,5 +1,5 @@
-// 卡牌定义注册表：唯一的“读卡入口”，数据本体在 BalanceConfig.cards。
-// 新增卡牌只改 BalanceConfig。依赖：BalanceConfig。
+// 卡牌定义注册表：唯一的"读卡入口"，数据本体在 BalanceConfig.cards。
+// 新增卡牌只改 BalanceConfig，本文件与 CardManager 均无需改动。依赖：BalanceConfig。
 
 import { BalanceConfig } from '../config/BalanceConfig.js';
 
@@ -11,11 +11,9 @@ class CardDatabase {
     }
   }
 
-
-
-    getCardDef(id) { return this._byId.get(id) || null; }
-    getAllCardDefs() { return [...this._byId.values()]; }
-    getStarterDeck() { return [...BalanceConfig.starterDeck]; }
+  getCardDef(id) { return this._byId.get(id) || null; }
+  getAllCardDefs() { return [...this._byId.values()]; }
+  getStarterDeck() { return [...BalanceConfig.starterDeck]; }
 }
 
 export const cardDatabase = new CardDatabase();

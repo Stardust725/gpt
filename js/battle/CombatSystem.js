@@ -2,12 +2,10 @@
 
 import { BalanceConfig } from '../config/BalanceConfig.js';
 
-
-
-const PROJECTILE_COLORS = {
-   cannonball: '#5a6570',
-   arrow: '#e8e0c0',
-   bomb: '#e67e22',
+const PROJECTILE_COLORS = {
+  cannonball: '#5a6570',
+  arrow: '#e8e0c0',
+  bomb: '#e67e22',
 };
 
 export class CombatSystem {
@@ -20,6 +18,7 @@ export class CombatSystem {
   update(dt) {
     const state = this.state;
 
+    // 建筑寿命衰减
     for (const e of state.entities.values()) {
       if (e.kind === 'building' && e.hp > 0) {
         e.lifetime -= dt;
@@ -27,6 +26,7 @@ export class CombatSystem {
       }
     }
 
+    // 攻击
     for (const e of state.entities.values()) {
       if (e.hp <= 0) continue;
       if (e.kind !== 'unit' && e.kind !== 'tower' && e.kind !== 'building') continue;
@@ -47,6 +47,7 @@ export class CombatSystem {
   _attack(e, target) {
     const def = e.def;
     if (def.projectile) {
+      // 远程：发射投射物，命中后结算伤害（含范围伤害）
       this.factory.createProjectile(e.owner, def.projectile.id, { ...e.pos }, { ...target.pos }, target.id, {
         damage: def.damage,
         hitType: def.hitType || 'single',
@@ -54,21 +55,18 @@ export class CombatSystem {
         color: PROJECTILE_COLORS[def.projectile.id] || '#ccc',
       });
     } else if (def.hitType === 'aoe' || (e.tags && e.tags.includes('aoe'))) {
-      this.applyAoe(target.pos.x, target.pos.y, def.aoeRadius || 40,
-def.damage, e.owner);
+      // 近战范围伤害
+      this.applyAoe(target.pos.x, target.pos.y, def.aoeRadius || 40, def.damage, e.owner);
     } else {
+      // 近战单体伤害
       this.applyDamage(target, def.damage, { owner: e.owner });
-
-
-
-        }
     }
+  }
 
   castSpell(spellDef, x, y, owner) {
     const state = this.state;
     this.applyAoe(x, y, spellDef.radius, spellDef.damage, owner);
-    if (spellDef.effect === 'stun') this._stun(x, y, spellDef.radius,
-spellDef.duration);
+    if (spellDef.effect === 'stun') this._stun(x, y, spellDef.radius, spellDef.duration);
     state.effects.push({
       type: spellDef.effect === 'stun' ? 'zap' : 'fireball',
       x, y, radius: spellDef.radius,
@@ -80,7 +78,7 @@ spellDef.duration);
   applyAoe(x, y, radius, amount, owner) {
     for (const e of this.state.entities.values()) {
       if (e.hp <= 0 || e.owner === owner) continue;
-      if (e.kind !== 'unit' && e.kind !== 'building') continue;
+      if (e.kind !== 'unit' && e.kind !== 'building') continue;   // 法术不打塔
       if (Math.hypot(e.pos.x - x, e.pos.y - y) <= radius) this.applyDamage(e, amount, { owner });
     }
   }
@@ -104,12 +102,12 @@ spellDef.duration);
     }
   }
 
-    _stun(x, y, radius, duration) {
-      for (const e of this.state.entities.values()) {
-        if (e.hp <= 0 || e.kind !== 'unit') continue;
-        if (Math.hypot(e.pos.x - x, e.pos.y - y) <= radius) {
-          e.stunUntil = this.state.elapsed + duration;
-        }
+  _stun(x, y, radius, duration) {
+    for (const e of this.state.entities.values()) {
+      if (e.hp <= 0 || e.kind !== 'unit') continue;
+      if (Math.hypot(e.pos.x - x, e.pos.y - y) <= radius) {
+        e.stunUntil = this.state.elapsed + duration;
       }
     }
+  }
 }

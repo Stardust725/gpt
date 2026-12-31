@@ -4,21 +4,18 @@ export function makeUnit(state, def, owner, pos) {
   return {
     kind: 'unit',
     defId: def.id,
-    def,
+    def,                                  // BalanceConfig.units 中的定义
     owner,
     pos: { x: pos.x, y: pos.y },
     hp: def.hp,
     maxHp: def.hp,
-    state: 'idle',
+    state: 'idle',                        // idle | moving | attacking | dead
     targetId: null,
     attackCooldown: 0,
     spawnTime: state.elapsed,
     path: null,
     facing: owner === 0 ? 1 : -1,
-
-
-
-      radius: def.radius,
-      tags: [...def.tags],
-    };
+    radius: def.radius,
+    tags: [...def.tags],
+  };
 }

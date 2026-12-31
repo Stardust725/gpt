@@ -8,11 +8,12 @@ export class AIController {
     this.bus = bus;
     this.deploymentSystem = deploymentSystem;
     this.difficulty = difficulty;
-    this.playerId = 1;
+    this.playerId = 1;                       // AI 固定 side 1
     this.thinkTimer = 0;
-    this.pending = null;
+    this.pending = null;                     // { command, fireAt }
   }
 
+  // 重开时清理瞬时状态
   reset() {
     this.thinkTimer = 0;
     this.pending = null;
@@ -22,29 +23,29 @@ export class AIController {
     const state = this.state;
     if (state.phase !== 'battle' && state.phase !== 'overtime') return;
 
-      this.thinkTimer -= dt;
-      if (this.thinkTimer <= 0 && !this.pending) {
-        this.thinkTimer = this.difficulty.thinkInterval;
-        const snap = this._snapshot();
-        const decision = AIStrategy.decide(snap, this.difficulty);
-        if (decision) {
-          this.pending = {
-             command: {
-                type: 'deploy',
-                playerId: this.playerId,
-                cardInstanceId: decision.cardInstanceId,
-                x: decision.x,
-                y: decision.y,
-             },
-             fireAt: state.elapsed + this.difficulty.reactionTime,
-          };
-        }
+    this.thinkTimer -= dt;
+    if (this.thinkTimer <= 0 && !this.pending) {
+      this.thinkTimer = this.difficulty.thinkInterval;
+      const snap = this._snapshot();
+      const decision = AIStrategy.decide(snap, this.difficulty);
+      if (decision) {
+        this.pending = {
+          command: {
+            type: 'deploy',
+            playerId: this.playerId,
+            cardInstanceId: decision.cardInstanceId,
+            x: decision.x,
+            y: decision.y,
+          },
+          fireAt: state.elapsed + this.difficulty.reactionTime,
+        };
       }
+    }
 
-      if (this.pending && state.elapsed >= this.pending.fireAt) {
-        this.deploymentSystem.enqueueCommand(this.pending.command);
-        this.pending = null;
-      }
+    if (this.pending && state.elapsed >= this.pending.fireAt) {
+      this.deploymentSystem.enqueueCommand(this.pending.command);
+      this.pending = null;
+    }
   }
 
   _snapshot() {
@@ -55,17 +56,14 @@ export class AIController {
     return {
       me: { elixir: me.elixir, hand: me.hand },
       enemy: {
-
-
-
-             elixir: enemy.elixir,
-             units: living.filter((e) => e.owner === 0 && e.kind === 'unit'),
-             towers: living.filter((e) => e.owner === 0 && e.kind === 'tower'),
-          },
-          mine: {
-             units: living.filter((e) => e.owner === 1 && e.kind === 'unit'),
-             towers: living.filter((e) => e.owner === 1 && e.kind === 'tower'),
-          },
-        };
-    }
+        elixir: enemy.elixir,
+        units: living.filter((e) => e.owner === 0 && e.kind === 'unit'),
+        towers: living.filter((e) => e.owner === 0 && e.kind === 'tower'),
+      },
+      mine: {
+        units: living.filter((e) => e.owner === 1 && e.kind === 'unit'),
+        towers: living.filter((e) => e.owner === 1 && e.kind === 'tower'),
+      },
+    };
+  }
 }
